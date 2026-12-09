@@ -19,3 +19,9 @@ def test_invalid_number_of_subjects():
 def test_invalid_marks():
     with pytest.raises(ValueError):
         calculate_result([80, 120, 90])
+
+def test_zero_marks():
+    result = calculate_result([0, 0, 0])
+    assert result["total"] == 0
+    assert result["average"] == 0
+    assert result["status"] == "Fail"
